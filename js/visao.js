@@ -73,7 +73,8 @@ function notaPeriodo(cur, prev, linhasCur, linhasPrev) {
    ===================================================================== */
 function viewVisaoGeral() {
   // o dashboard abre no mês atual (dados sincronizados até ontem); depois respeita o período escolhido
-  if (!UI.dashIni) { UI.dashIni = true; UI.comp = Fmt.currentComp(); }
+  // (usa o mês de ONTEM: no dia 1º o mês atual ainda não tem dados)
+  if (!UI.dashIni) { UI.dashIni = true; UI.comp = Diario.add(Fmt.todayISO(), -1).slice(0, 7); }
   if (Store.state.clientes == null || !dadosTrafegoProntos()) return [head("Tráfego pago", "Dashboard"), loadingPanel()];
   const c = clienteAtual();
   if (UI.visaoModo === "cliente" && c) {
